@@ -28,6 +28,10 @@ public class Order {
         products.add(product);
     }
 
+    public boolean removeProduct(Product product) {
+        return products.remove(product);
+    }
+
     public double getTotal() {
         return products.stream()
                 .mapToDouble(Product::getPrice)

@@ -71,8 +71,10 @@ public class Item implements Product {
         return type.getSpecialOptionName();
     }
 
+    public static double basePriceFor(ItemSize size) { return BASE_PRICES[size.ordinal()]; }
+
     private double getBasePrice() {
-        return BASE_PRICES[size.ordinal()];
+        return basePriceFor(size);
     }
 
     private void addIncludedDressing() {
@@ -91,7 +93,7 @@ public class Item implements Product {
     public String getReceiptText() {
         List<String> lines = new ArrayList<>();
         lines.add(type.toString());
-        lines.add(ReceiptFormat.INDENT + size + " Size" + ReceiptFormat.price(getBasePrice()));
+        lines.add(ReceiptFormat.INDENT + size + ReceiptFormat.price(getBasePrice()));
 
         toppings.stream()
                 .flatMap(t -> t.getReceiptText().lines())

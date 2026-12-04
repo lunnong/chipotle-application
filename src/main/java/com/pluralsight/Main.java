@@ -1,23 +1,16 @@
 package com.pluralsight;
 
-import com.pluralsight.model.Item;
-import com.pluralsight.model.ItemSize;
-import com.pluralsight.model.ItemType;
-import com.pluralsight.model.toppings.Meat;
-import com.pluralsight.model.toppings.PremiumTopping;
-import com.pluralsight.model.toppings.RegularTopping;
+import com.pluralsight.model.*;
 
 public class Main {
     static void main(String[] args) {
-        Item bowl = new Item(ItemType.BOWL, ItemSize.STANDARD);
-        bowl.addTopping(new Meat("Chicken", ItemSize.STANDARD, true, false));
-        bowl.addTopping(new PremiumTopping("Guacamole", ItemSize.STANDARD, false, false));
-        bowl.addTopping(new RegularTopping("White Rice", ItemSize.STANDARD, false, false));
-        bowl.addTopping(new RegularTopping("Sour Cream", ItemSize.STANDARD, true, false));
-        bowl.addTopping(new RegularTopping("Mild Salsa", ItemSize.STANDARD, false, true));
+        Order order = new Order();
+        Chips chips = new Chips();
+        order.addProduct(chips);
+        order.addProduct(new Drink(DrinkSize.MEDIUM, "Fountain Soda"));
 
-        System.out.println(bowl.getPrice());
-        System.out.println(bowl.getReceiptText());
-        System.out.println(bowl);
+        System.out.println(order.removeProduct(chips));    // true
+        System.out.println(order.getProducts().size());    // 1
+        System.out.println(order.removeProduct(chips));    // false (already gone)
     }
 }

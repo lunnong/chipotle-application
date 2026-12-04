@@ -2,7 +2,7 @@ package com.pluralsight.model;
 
 public enum ItemSize {
     KIDS("Kid's Size"),
-    STANDARD("Standard"),
+    STANDARD("Standard Size"),
     LUNN_SIZE("Lunn's Size");
 
     private final String displayName;
