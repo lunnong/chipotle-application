@@ -12,7 +12,6 @@ public class Main {
             e.printStackTrace();
         }
 
-        // Swing windows must be created on the Event Dispatch Thread
         SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
     }
 }

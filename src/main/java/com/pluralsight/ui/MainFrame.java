@@ -3,6 +3,7 @@ package com.pluralsight.ui;
 import com.pluralsight.controller.OrderController;
 import com.pluralsight.ui.panels.HomePanel;
 import com.pluralsight.ui.panels.OrderPanel;
+import com.pluralsight.ui.panels.CheckoutPanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -26,7 +27,7 @@ public class MainFrame extends JFrame implements Navigator {
 
         addScreen(ScreenName.HOME, new HomePanel(controller, this));
         addScreen(ScreenName.ORDER, new OrderPanel(controller, this));
-        addScreen(ScreenName.CHECKOUT, new PlaceholderPanel("Checkout screen: coming soon"));
+        addScreen(ScreenName.CHECKOUT, new CheckoutPanel(controller, this));
 
         add(cardPanel);
         showScreen(ScreenName.HOME);
@@ -47,12 +48,5 @@ public class MainFrame extends JFrame implements Navigator {
         }
 
         cards.show(cardPanel, name.name());
-    }
-
-    private static class PlaceholderPanel extends JPanel {
-        PlaceholderPanel(String text) {
-            setLayout(new GridBagLayout());
-            add(new JLabel(text));
-        }
     }
 }
