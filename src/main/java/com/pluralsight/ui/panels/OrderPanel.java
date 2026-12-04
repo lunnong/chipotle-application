@@ -7,6 +7,7 @@ import com.pluralsight.ui.Screen;
 import com.pluralsight.ui.ScreenName;
 import com.pluralsight.ui.dialogs.AddDrinkDialog;
 import com.pluralsight.ui.dialogs.AddSideDialog;
+import com.pluralsight.ui.dialogs.AddItemDialog;
 import com.pluralsight.ui.dialogs.ProductDialog;
 
 import javax.swing.*;
@@ -68,7 +69,7 @@ public class OrderPanel extends JPanel implements Screen {
 
     private JPanel createButtonColumn() {
         JButton addEntreeButton = createButton("Add Entree");
-        addEntreeButton.addActionListener(e -> addEntree());
+        addEntreeButton.addActionListener(e -> openDialog(new AddItemDialog(getOwnerWindow())));
 
         JButton addDrinkButton = createButton("Add Drink");
         addDrinkButton.addActionListener(e -> openDialog(new AddDrinkDialog(getOwnerWindow())));
@@ -109,11 +110,6 @@ public class OrderPanel extends JPanel implements Screen {
 
     private Window getOwnerWindow() {
         return SwingUtilities.getWindowAncestor(this);
-    }
-
-    // TEMPORARY: replaced by AddItemDialog in the next commit
-    private void addEntree() {
-        JOptionPane.showMessageDialog(this, "The entree builder is coming in the next commit.");
     }
 
     // Opens any Add dialog the same way, then adds whatever the customer chose
