@@ -10,8 +10,12 @@ public class Meat extends PaidTopping {
         super(name, size, extra, side);
     }
 
+    public static double priceFor(ItemSize size) {
+        return PRICES[size.ordinal()];
+    }
+
     @Override
     protected double getBasePrice() {
-        return PRICES[getSize().ordinal()];
+        return priceFor(getSize());
     }
 }

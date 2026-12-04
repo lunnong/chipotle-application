@@ -1,5 +1,7 @@
 package com.pluralsight.model;
 
+import com.pluralsight.model.toppings.PremiumTopping;
+import com.pluralsight.model.toppings.RegularTopping;
 import com.pluralsight.model.toppings.Topping;
 
 import java.util.ArrayList;
@@ -21,6 +23,10 @@ public class Item implements Product {
         this.size = size;
         this.toppings = new ArrayList<>();
         this.specialized = false;
+
+        if (type == ItemType.SALAD) {
+            addIncludedDressing();
+        }
     }
 
     public ItemType getType() {
@@ -37,6 +43,16 @@ public class Item implements Product {
 
     public void setSpecialized(boolean specialized) {
         this.specialized = specialized;
+
+        if (type == ItemType.SALAD) {
+            boolean hasDressing = toppings.stream()
+                    .anyMatch(t -> t.getName().equals(PremiumTopping.VINAIGRETTE));
+            if (specialized && hasDressing) {
+                removeTopping(PremiumTopping.VINAIGRETTE);
+            } else if (!specialized && !hasDressing) {
+                addIncludedDressing();
+            }
+        }
     }
 
     public List<Topping> getToppings() {
@@ -57,6 +73,10 @@ public class Item implements Product {
 
     private double getBasePrice() {
         return BASE_PRICES[size.ordinal()];
+    }
+
+    private void addIncludedDressing() {
+        toppings.add(new RegularTopping(PremiumTopping.VINAIGRETTE, size, false, false));
     }
 
     @Override
