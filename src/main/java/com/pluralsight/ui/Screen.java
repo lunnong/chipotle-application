@@ -1,4 +1,6 @@
 package com.pluralsight.ui;
 
-public class Screen {
+public interface Screen {
+
+    void onShow();
 }

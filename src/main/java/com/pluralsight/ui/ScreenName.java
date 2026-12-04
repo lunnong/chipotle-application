@@ -1,4 +1,7 @@
 package com.pluralsight.ui;
 
-public class ScreenName {
+public enum ScreenName {
+    HOME,
+    ORDER,
+    CHECKOUT
 }
