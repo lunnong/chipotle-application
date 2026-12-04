@@ -92,7 +92,7 @@ public class Item implements Product {
 
         if (!toppings.isEmpty()) {
             String toppingList = toppings.stream()
-                    .map(t -> t.isExtra() ? "Extra " + t.getName() : t.getName())
+                    .map(Topping::toString)
                     .collect(Collectors.joining(", "));
             description.append(": ").append(toppingList);
         }
