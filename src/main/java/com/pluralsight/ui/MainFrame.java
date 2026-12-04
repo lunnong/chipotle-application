@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 
 import com.pluralsight.controller.OrderController;
 import com.pluralsight.ui.panels.HomePanel;
+import com.pluralsight.ui.panels.OrderPanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,7 +25,7 @@ public class MainFrame extends JFrame implements Navigator {
         setLocationRelativeTo(null);   // center on the screen
 
         addScreen(ScreenName.HOME, new HomePanel(controller, this));
-        addScreen(ScreenName.ORDER, new PlaceholderPanel("Order screen: coming in the next commit"));
+        addScreen(ScreenName.ORDER, new OrderPanel(controller, this));
         addScreen(ScreenName.CHECKOUT, new PlaceholderPanel("Checkout screen: coming soon"));
 
         add(cardPanel);

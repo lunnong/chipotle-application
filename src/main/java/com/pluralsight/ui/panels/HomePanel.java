@@ -37,10 +37,10 @@ public class HomePanel extends JPanel implements Screen {
         subtitle.setForeground(Color.GRAY);
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton newOrderButton = createButton("1) New Order");
+        JButton newOrderButton = createButton("New Order");
         newOrderButton.addActionListener(e -> startNewOrder());
 
-        JButton exitButton = createButton("0) Exit");
+        JButton exitButton = createButton("Exit");
         exitButton.addActionListener(e -> System.exit(0));
 
         content.add(title);
