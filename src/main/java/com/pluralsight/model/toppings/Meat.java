@@ -6,8 +6,8 @@ public class Meat extends PaidTopping {
 
     private static final double[] PRICES = {2.00, 3.00, 4.00};
 
-    public Meat(String name, ItemSize size, boolean extra) {
-        super(name, size, extra);
+    public Meat(String name, ItemSize size, boolean extra, boolean side) {
+        super(name, size, extra, side);
     }
 
     @Override

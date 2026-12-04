@@ -1,9 +1,9 @@
 package com.pluralsight.model;
 
 public enum DrinkSize {
-    SMALL("Small", 3.25),
-    MEDIUM("Medium", 3.55),
-    LARGE("Large", 3.95);
+    SMALL("Small", 2.95),
+    MEDIUM("Medium", 3.95),
+    LARGE("Large", 4.95);
 
     private final String displayName;
     private final double price;

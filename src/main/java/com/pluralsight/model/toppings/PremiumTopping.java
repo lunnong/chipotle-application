@@ -6,8 +6,8 @@ public class PremiumTopping extends PaidTopping {
 
     private static final double[] PRICES = {1.00, 1.50, 2.00};
 
-    public PremiumTopping(String name, ItemSize size, boolean extra) {
-        super(name, size, extra);
+    public PremiumTopping(String name, ItemSize size, boolean extra, boolean side) {
+        super(name, size, extra, side);
     }
 
     @Override

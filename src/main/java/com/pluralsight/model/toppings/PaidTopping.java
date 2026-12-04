@@ -5,8 +5,8 @@ import com.pluralsight.model.ReceiptFormat;
 
 public abstract class PaidTopping extends Topping {
 
-    public PaidTopping(String name, ItemSize size, boolean extra) {
-        super(name, size, extra);
+    public PaidTopping(String name, ItemSize size, boolean extra, boolean side) {
+        super(name, size, extra, side);
     }
 
     protected abstract double getBasePrice();
@@ -17,17 +17,17 @@ public abstract class PaidTopping extends Topping {
     }
 
     @Override
-    public String getReceiptText() {
-        String text = getName() + ReceiptFormat.price(getBasePrice());
-        if (isExtra()) {
-            text += System.lineSeparator() + ReceiptFormat.INDENT
-                    + "Double" + ReceiptFormat.price(getBasePrice());
-        }
-        return text;
+    protected String getNameLine() {
+        return getName() + ReceiptFormat.price(getBasePrice());
     }
 
     @Override
-    public String toString() {
-        return isExtra() ? "Double " + getName() : getName();
+    protected String getExtraLine() {
+        return getExtraLabel() + ReceiptFormat.price(getBasePrice());
+    }
+
+    @Override
+    protected String getExtraLabel() {
+        return "Double";
     }
 }
