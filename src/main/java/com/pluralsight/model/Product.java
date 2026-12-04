@@ -1,5 +1,5 @@
 package com.pluralsight.model;
 
-public interface Product {
-    String getDescription();
+public interface Product extends Priceable {
+    String getReceiptText();
 }
