@@ -32,7 +32,7 @@ public abstract class Topping implements Priceable {
     public String getReceiptText() {
         String text = name;
         if (extra) {
-            text += System.lineSeparator() + ReceiptFormat.INDENT + "Double";
+            text += System.lineSeparator() + ReceiptFormat.INDENT + "Extra";
         }
         return text;
     }
@@ -42,6 +42,6 @@ public abstract class Topping implements Priceable {
 
     @Override
     public String toString() {
-        return extra ? "Double " + name : name;
+        return extra ? "Extra " + name : name;
     }
 }

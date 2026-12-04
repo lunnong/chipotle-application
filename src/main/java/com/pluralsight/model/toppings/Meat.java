@@ -14,9 +14,4 @@ public class Meat extends PaidTopping {
     protected double getBasePrice() {
         return PRICES[getSize().ordinal()];
     }
-
-    @Override
-    protected double getExtraPrice() {
-        return PRICES[getSize().ordinal() * 2];
-    }
 }

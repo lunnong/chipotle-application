@@ -11,11 +11,9 @@ public abstract class PaidTopping extends Topping {
 
     protected abstract double getBasePrice();
 
-    protected abstract double getExtraPrice();
-
     @Override
     public double getPrice() {
-        return getBasePrice() + (isExtra() ? getExtraPrice() : 0);
+        return isExtra() ? getBasePrice() * 2 : getBasePrice();
     }
 
     @Override
@@ -23,8 +21,13 @@ public abstract class PaidTopping extends Topping {
         String text = getName() + ReceiptFormat.price(getBasePrice());
         if (isExtra()) {
             text += System.lineSeparator() + ReceiptFormat.INDENT
-                    + "Double" + ReceiptFormat.price(getExtraPrice());
+                    + "Double" + ReceiptFormat.price(getBasePrice());
         }
         return text;
+    }
+
+    @Override
+    public String toString() {
+        return isExtra() ? "Double " + getName() : getName();
     }
 }
